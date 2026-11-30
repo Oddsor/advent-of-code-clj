@@ -52,7 +52,7 @@
 
 (part-1 test-input)
 
-(part-1 (input/get-input 2025 9))
+(delay (part-1 (input/get-input 2025 9)))
 
 ; ## Del 2
 
@@ -71,7 +71,7 @@
      [:polygon {:points (str/replace input "\n" " ")}]]))
 
 ^:kind/hiccup (make-svg test-input)
-^:kind/hiccup (make-svg (input/get-input 2025 9))
+^:kind/hiccup (delay (make-svg (input/get-input 2025 9)))
 
 (defn intersection
   "Reimplementert algoritme fra https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection#Given_two_points_on_each_line_segment"
@@ -122,7 +122,7 @@
         r-min-y (min (:y p1) (:y p2))
         r-max-y (max (:y p1) (:y p2))]
     (not-any? (fn [[a b c d]]
-                (intersects-rectangle? a b c d r-min-x r-max-x r-min-y r-max-y)) 
+                (intersects-rectangle? a b c d r-min-x r-max-x r-min-y r-max-y))
               polygon)))
 
 (defn part-2-faster [input]

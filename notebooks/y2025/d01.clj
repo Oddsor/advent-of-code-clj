@@ -62,7 +62,7 @@ L82")
 
 ; Som forventet ble svaret 3, så da kan vi prøve med det faktiske inputet:
 
-(part-1 (parse-input (input/get-input 2025 1)))
+(delay (part-1 (parse-input (input/get-input 2025 1))))
 
 ; ## Del 2
 
@@ -104,4 +104,4 @@ L82")
 
 (part-2 test-increments)
 
-(part-2 (parse-input (input/get-input 2025 1)))
+(delay (part-2 (parse-input (input/get-input 2025 1))))

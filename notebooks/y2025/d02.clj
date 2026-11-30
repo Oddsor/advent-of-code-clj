@@ -113,5 +113,6 @@
 
 ; Resultat for del 2:
 
-(sum-all-invalid-numbers repeating-sequence-re?
-                         (get-numeric-sequence (input/get-input 2025 2)))
+(delay
+  (sum-all-invalid-numbers repeating-sequence-re?
+                           (get-numeric-sequence (input/get-input 2025 2))))

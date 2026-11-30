@@ -25,7 +25,7 @@
         digits-or-math-symbol #"(\+|\*|\d+)"
         numbers-and-symbols (mapv #(map first (re-seq digits-or-math-symbol %)) lines)
         numbers (apply mapv vector (butlast numbers-and-symbols))
-        symbols (map (comp resolve symbol) (last numbers-and-symbols))] 
+        symbols (map (comp resolve symbol) (last numbers-and-symbols))]
     (map (fn [s nums]
            (cons s nums)) symbols numbers)))
 
@@ -36,12 +36,12 @@
 (defn part-1 [input]
   (let [problems (parse-input input)
         with-numbers (map (fn [[f & args]]
-                            (cons f (map parse-long args))) problems)] 
+                            (cons f (map parse-long args))) problems)]
     (reduce + (map eval with-numbers))))
 
 (= 4277556 (part-1 test-input))
 
-(= 6417439773370 (part-1 (input/get-input 2025 6)))
+(delay (= 6417439773370 (part-1 (input/get-input 2025 6))))
 
 ; ## Del 2
 
@@ -89,11 +89,11 @@
                               (let [joined-number (String/join "" (map str tx))]
                                 (parse-long joined-number))) transposed-numbers))
         (recur
-          (conj transposed-numbers (keep (fn [line] 
+          (conj transposed-numbers (keep (fn [line]
                                            (let [val (get line current-idx)]
                                              (when (not= \space val)
-                                               val))) 
-                                         operand-grid)) 
+                                               val)))
+                                         operand-grid))
           (inc current-idx))))))
 
 (->> test-input transpose-input (map generate-math-form))
@@ -105,4 +105,4 @@
 
 (= 3263827 (part-2 test-input))
 
-(part-2 (input/get-input 2025 6))
+(delay (part-2 (input/get-input 2025 6)))

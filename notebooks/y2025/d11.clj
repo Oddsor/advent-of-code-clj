@@ -35,7 +35,7 @@ iii: out")
            finished-trails #{}]
       (let [next-trails (->> unfinished-trails
                              (mapcat expand-trail)
-                             (filter valid-trail?)) 
+                             (filter valid-trail?))
             {f true u false} (group-by (comp boolean #{end} peek)
                                        next-trails)
             n-finished (into finished-trails f)]
@@ -49,7 +49,7 @@ iii: out")
 
 (part-1 test-input)
 
-(part-1 (input/get-input 2025 11))
+(delay (part-1 (input/get-input 2025 11)))
 
 (def test-input-2 "svr: aaa bbb
 aaa: fft
@@ -71,7 +71,7 @@ hhh: out")
                    edges))
 
 (defn part-2 [input]
-  (let [edges (input->edges input) 
+  (let [edges (input->edges input)
         paths-containing-intermediate-stops
         (filter (fn [path]
                   (and (some #{:fft} path)

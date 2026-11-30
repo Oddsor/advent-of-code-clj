@@ -56,7 +56,7 @@
 
 (part-1 test-input)
 
-(part-1 (input/get-input 2025 7))
+(delay (part-1 (input/get-input 2025 7)))
 
 ; ## Del 2
 
@@ -82,4 +82,4 @@
 
 (part-2 test-input)
 
-(part-2 (input/get-input 2025 7))
+(delay (part-2 (input/get-input 2025 7)))

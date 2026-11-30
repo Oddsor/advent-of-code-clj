@@ -98,7 +98,7 @@ test-matrix
 
 (part-1 test-input)
 
-(part-1 (input/get-input 2025 4))
+(delay (part-1 (input/get-input 2025 4)))
 
 ; ## Del 2
 

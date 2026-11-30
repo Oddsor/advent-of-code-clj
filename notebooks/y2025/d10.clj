@@ -23,7 +23,7 @@
      :joltage-requirement joltage-requirements}))
 
 (defn parse-input [input]
-  (map parse-line (String/.split input "\n"))) 
+  (map parse-line (String/.split input "\n")))
 
 (parse-input test-input)
 
@@ -42,4 +42,4 @@
 
 (reduce + (shortest-presses test-input))
 
-(reduce + (shortest-presses (input/get-input 2025 10)))
+(delay (reduce + (shortest-presses (input/get-input 2025 10))))

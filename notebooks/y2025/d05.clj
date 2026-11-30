@@ -53,7 +53,7 @@
 
 (part-1 test-input)
 
-(part-1 (input/get-input 2025 5))
+(delay (part-1 (input/get-input 2025 5)))
 
 ; ## Del 2
 
@@ -107,7 +107,8 @@
      number-of-fresh-ids
      (= 14))
 
-(->> (parse-input (input/get-input 2025 5))
-     :fresh-ranges
-     number-of-fresh-ids
-     (= 354226555270043))
+(delay
+  (->> (parse-input (input/get-input 2025 5))
+       :fresh-ranges
+       number-of-fresh-ids
+       (= 354226555270043)))

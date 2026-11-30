@@ -42,7 +42,7 @@
 
 (part-1 test-input)
 
-(part-1 (input/get-input 2025 3))
+(delay (part-1 (input/get-input 2025 3)))
 
 ; ## Del 2
 
@@ -108,7 +108,7 @@
 ; Vi har nå alt vi trenger for å løse del 2:
 
 (defn part-2 [input]
-  (->> input 
+  (->> input
        input->battery-banks
        (mapv build-largest-number)
        (mapv assemble-number)
@@ -116,4 +116,4 @@
 
 (= 3121910778619 (part-2 test-input))
 
-(part-2 (input/get-input 2025 3))
+(delay (part-2 (input/get-input 2025 3)))
