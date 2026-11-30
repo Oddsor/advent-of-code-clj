@@ -1,0 +1,4 @@
+{:paths ["src"]
+ :deps {io.github.cdimascio/dotenv-java {:mvn/version "3.2.0"}
+        com.taoensso/nippy {:mvn/version "3.9.0"}
+        org.babashka/http-client {:mvn/version "0.4.26"}}}

@@ -1,0 +1,7 @@
+{:top-namespace "advent-of-code-clj"
+ :interface-ns "interface"
+ :default-profile-name "default"
+ :dialects ["clj"]
+ :vcs {:name "git" :auto-add false}
+ :projects {"development" {:alias "dev"}
+            "aoc2025" {:alias "2025"}}}

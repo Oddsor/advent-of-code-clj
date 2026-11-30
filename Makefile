@@ -12,6 +12,10 @@ build-clerk: # Build clerk notebook
 build-clay: # Build clay notebook
 	clojure -X:buildclay
 
+.PHONY: build-2025
+build-2025: # Build 2025 with its own classpath
+	clojure -X:aoc2025 aoc2025.build/build!
+
 .PHONY: deps-list
 deps-list: # List dependencies
 	clojure -X:deps list
