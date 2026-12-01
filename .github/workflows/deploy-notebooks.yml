@@ -17,8 +17,13 @@ jobs:
         env:
           INPUT_SALT: ${{ secrets.INPUT_SALT }}
         run: |
-          make docker-clerk
           make docker-clay
+      - name: Build 2025 project
+        env:
+          INPUT_SALT: ${{ secrets.INPUT_SALT }}
+        run: make docker-2025
+      - name: Verify 2025 output
+        run: test -s _site/2025/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5 # ratchet:exclude
 
