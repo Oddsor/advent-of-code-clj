@@ -43,7 +43,7 @@ podman-clay: # Build clay using docker image
 
 .PHONY: podman-2025
 podman-2025: # Build the 2025 project using docker
-	podman run --rm -v $(PWD):/usr/src/app -w /usr/src/app -e INPUT_SALT docker.io/clojure:tools-deps clojure -X:aoc2025 aoc2025.build/build!
+	podman run --rm -v $(PWD):/usr/src/app -w /usr/src/app/projects/aoc2025 -e INPUT_SALT docker.io/clojure:tools-deps clojure -X:clay
 
 .PHONY: podman-2026
 podman-2026: # Build the 2026 project using docker
