@@ -27,4 +27,6 @@
                  (cons :ul)
                  vec)))
     [[:h2 "2025"]
-     [:ul [:li [:a {:href "2025/index.html"} "Løsninger for 2025"]]]]))
+     [:ul [:li [:a {:href "2025/index.html"} "Løsninger for 2025"]]]]
+   [[:h2 "2026"]
+    [:ul [:li [:a {:href "2026/index.html"} "Løsninger for 2026"]]]]))

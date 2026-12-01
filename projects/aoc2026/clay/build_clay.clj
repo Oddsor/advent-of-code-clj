@@ -3,10 +3,10 @@
     [clojure.java.io :as io]
     [clojure.string :as str]))
 
-(def target-path "_site/2026")
+(def target-path "_site")
 
 (defn notebook-paths []
-  (->> (file-seq (io/file "projects/aoc2026/src/y2026"))
+  (->> (file-seq (io/file "src/y2026"))
        (filter #(.isFile ^java.io.File %))
        (filter #(re-matches #"d\d{2}\.clj" (.getName ^java.io.File %)))
        (map str)
