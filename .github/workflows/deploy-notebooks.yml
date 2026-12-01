@@ -22,6 +22,8 @@ jobs:
         env:
           INPUT_SALT: ${{ secrets.INPUT_SALT }}
         run: make podman-2025
+      - name: Move 2025-folder
+        run: mv projects/aoc2025/_site/ _site/2025/
       - name: Verify 2025 output
         run: test -s _site/2025/index.html
       - name: Build 2026 project
