@@ -22,14 +22,16 @@ jobs:
         env:
           INPUT_SALT: ${{ secrets.INPUT_SALT }}
         run: make docker-2025
+      - name: Verify 2025 output
+        run: test -s _site/2025/index.html
       - name: Build 2026 project
         env:
           INPUT_SALT: ${{ secrets.INPUT_SALT }}
         run: make docker-2026
       - name: Move 2026-folder
         run: mv projects/aoc2026/_site/ _site/2026/
-      - name: Verify 2025 output
-        run: test -s _site/2025/index.html
+      - name: Verify 2026 output
+        run: test -s _site/2026/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5 # ratchet:exclude
 
