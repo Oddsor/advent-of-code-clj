@@ -34,7 +34,7 @@ clojure -M:poly test project:aoc2025 :all
 ```
 
 The 2025 build uses an isolated classpath and writes to `_site/new/2025/index.html`.
-The Pages workflow builds the legacy notebooks first, then calls `make docker-2025`
+The Pages workflow builds the legacy notebooks first, then calls `make podman-2025`
 before uploading `_site`. Local builds need both commands shown above.
 `make build-clay` only builds the legacy Clay notebooks. Builds need the existing
 `INPUT_SALT` setup and encrypted files under `input/2025`; the example tests do not.

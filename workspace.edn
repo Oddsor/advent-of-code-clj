@@ -4,4 +4,5 @@
  :dialects ["clj"]
  :vcs {:name "git" :auto-add false}
  :projects {"development" {:alias "dev"}
-            "aoc2025" {:alias "2025"}}}
+            "aoc2025" {:alias "2025"}
+            "aoc2026" {:alias "2026"}}}
