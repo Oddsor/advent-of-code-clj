@@ -44,14 +44,12 @@
 ;; Til slutt, en festlig transducer-variant
 
 (delay
-  (transduce (comp (map parse-long)
-                   (xf/by-key identity xf/count)
-                   (xf/sort-by val >)
-                   (map key)
-                   (xf/transjuxt {:part-1 (comp (take 3)
-                                                (xf/reduce *))
-                                  :part-2 (comp (xf/take-last 3)
-                                                (xf/reduce *))}))
-             (fn ([x] x) ([_ x] x))
-             nil
-             (String/.split (input/get-input 2026 1) "\n")))
+  (xf/some (comp (map parse-long)
+                 (xf/by-key identity xf/count)
+                 (xf/sort-by val >)
+                 (map key)
+                 (xf/transjuxt {:part-1 (comp (take 3)
+                                              (xf/reduce *))
+                                :part-2 (comp (xf/take-last 3)
+                                              (xf/reduce *))}))
+           (String/.split (input/get-input 2026 1) "\n")))
