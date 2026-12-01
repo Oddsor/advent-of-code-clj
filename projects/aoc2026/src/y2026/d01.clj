@@ -1,6 +1,7 @@
 ^:kindly/hide-code
 (ns y2026.d01
-  (:require [advent-of-code-clj.input :as input]))
+  (:require [advent-of-code-clj.input :as input]
+            [net.cgrand.xforms :as xf]))
 
 (def test-input "57
 57
@@ -39,3 +40,18 @@
 (solve test-input)
 
 (delay (solve (input/get-input 2026 1)))
+
+;; Til slutt, en festlig transducer-variant
+
+(delay
+  (transduce (comp (map parse-long)
+                   (xf/by-key identity xf/count)
+                   (xf/sort-by val >)
+                   (map key)
+                   (xf/transjuxt {:part-1 (comp (take 3)
+                                                (xf/reduce *))
+                                  :part-2 (comp (xf/take-last 3)
+                                                (xf/reduce *))}))
+             (fn ([x] x) ([_ x] x))
+             nil
+             (String/.split (input/get-input 2026 1) "\n")))
