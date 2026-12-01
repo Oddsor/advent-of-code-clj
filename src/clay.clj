@@ -24,7 +24,7 @@
                     (mapv str (filter File/.isFile (tree-seq File/.isDirectory File/.listFiles (File. "notebooks"))))
                     "src/index.clj")
      :title "Advent of Code"
-     :base-target-path "_site/new"
+     :base-target-path "_site"
      :show false
      :live-reload false
      :post-process (comp add-backlink add-title)})

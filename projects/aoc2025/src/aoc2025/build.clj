@@ -3,7 +3,7 @@
     [clojure.java.io :as io]
     [clojure.string :as str]))
 
-(def target-path "_site/new/2025")
+(def target-path "_site/2025")
 
 (defn notebook-paths []
   (->> (file-seq (io/file "projects/aoc2025/src/y2025"))
