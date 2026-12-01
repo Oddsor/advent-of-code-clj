@@ -1,0 +1,13 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.13.0-alpha11"}
+        #_#_aoc/aoc-common {:local/root "../../libraries/aoc-common"}
+        aoc/aoc-input {:local/root "../../libraries/aoc-input"}}
+ :aliases
+ {:test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+         :main-opts ["-m" "cognitect.test-runner"]
+         :exec-fn cognitect.test-runner.api/test}
+  :clay {:paths ["clay"]
+         :extra-deps {org.scicloj/clay {:mvn/version "2.0.24"}}
+         :exec-fn build-clay/build!}}}

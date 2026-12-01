@@ -39,8 +39,12 @@ test: # Run tests
 
 .PHONY: docker-clay
 docker-clay: # Build clay using docker image
-	podman run --rm -v $(PWD):/usr/src/app -w /usr/src/app -e INPUT_SALT=$(INPUT_SALT) docker.io/clojure:tools-deps clj -X:buildclay
+	podman run --rm -v $(PWD):/usr/src/app -w /usr/src/app -e INPUT_SALT=$(INPUT_SALT) docker.io/clojure:tools-deps clojure -X:buildclay
 
 .PHONY: docker-2025
 docker-2025: # Build the 2025 project using docker
-	podman run --rm -v "$(PWD):/usr/src/app" -w /usr/src/app -e INPUT_SALT docker.io/clojure:tools-deps clj -X:aoc2025 aoc2025.build/build!
+	podman run --rm -v "$(PWD):/usr/src/app" -w /usr/src/app -e INPUT_SALT docker.io/clojure:tools-deps clojure -X:aoc2025 aoc2025.build/build!
+
+.PHONY: docker-2026
+docker-2026: # Build the 2026 project using docker
+	podman run --rm -v "$(PWD):/usr/src/app" -w /usr/src/app -e INPUT_SALT docker.io/clojure:tools-deps clojure -X:clay
