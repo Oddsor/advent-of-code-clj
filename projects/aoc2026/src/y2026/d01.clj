@@ -1,9 +1,6 @@
+^:kindly/hide-code
 (ns y2026.d01
   (:require [advent-of-code-clj.input :as input]))
-
-(comment
-  (input/get-input 2026 1)
-  )
 
 (def test-input "57
 57
