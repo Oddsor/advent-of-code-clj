@@ -27,7 +27,7 @@
 
 (= 16 (move-robot "obbvb"))
 
-(move-robot (input/get-input 2026 2))
+(delay (move-robot (input/get-input 2026 2)))
 
 ; # Del 2
 
