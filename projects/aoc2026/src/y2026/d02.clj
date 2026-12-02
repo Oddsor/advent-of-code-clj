@@ -20,10 +20,10 @@
 
 (defn move-robot [program]
   (->> (str/trim program)
-       (cons \r)
-       (partitionv 2 1)
-       (map distances)
-       (reduce +)))
+       (cons \r)            ; starter på rød
+       (partitionv 2 1)     ; lag partisjoner som inneholder start->slutt-posisjoner
+       (map distances)      ; hver start->slutt-posisjon har en prekalkulert distanse
+       (reduce +)))         ; summer avstandene
 
 (= 16 (move-robot "obbvb"))
 
