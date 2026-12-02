@@ -22,7 +22,7 @@
   (->> (str/trim program)
        (cons \r)            ; starter på rød
        (partitionv 2 1)     ; lag partisjoner som inneholder start->slutt-posisjoner
-       (map distances)      ; hver start->slutt-posisjon har en prekalkulert distanse
+       (map distances)      ; hver start->slutt-posisjon har en prekalkulert avstand
        (reduce +)))         ; summer avstandene
 
 (= 16 (move-robot "obbvb"))
