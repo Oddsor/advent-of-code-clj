@@ -2,7 +2,8 @@
  :deps {org.clojure/clojure {:mvn/version "1.13.0-alpha11"}
         #_#_aoc/aoc-common {:local/root "../../libraries/aoc-common"}
         aoc/aoc-input {:local/root "../../libraries/aoc-input"}
-        net.cgrand/xforms {:mvn/version "0.19.6"}}
+        net.cgrand/xforms {:mvn/version "0.19.6"}
+        dev.weavejester/medley {:mvn/version "1.10.0"}}
  :aliases
  {:dev {:extra-deps {criterium/criterium {:mvn/version "0.4.6"}}}
   :test {:extra-paths ["test"]
