@@ -39,11 +39,11 @@
       total-distance
       (let [next-color (apply max-key (fn [color] (distances [current-position color])) (keys color->times))
             extra-roundtrips (- (color->times next-color) 1)
-            distance-to-next-color (distances [current-position next-color])
-            extra-roundtrip-distance (* 6 extra-roundtrips)
-            distance-for-step (+ distance-to-next-color extra-roundtrip-distance)]
+            distance-to-next-color (distances [current-position next-color])]
         (recur (dissoc color->times next-color)
-               (+ total-distance distance-for-step)
+               (+ total-distance 
+                  distance-to-next-color 
+                  (* 6 extra-roundtrips))
                next-color)))))
 
 
