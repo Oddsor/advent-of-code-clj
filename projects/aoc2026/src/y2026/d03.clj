@@ -1,7 +1,7 @@
 (ns y2026.d03
   (:require
     [advent-of-code-clj.input :as input]
-    [advent-of-code-clj.matrix :as mx] 
+    [advent-of-code-clj.matrix :as mx]
     [medley.core :as medley]))
 
 ; # 2026, dag 3
@@ -9,7 +9,7 @@
 ; ## Del 1
 
 (defn num-squares [matrix y x]
-  (let [current-row (matrix y) 
+  (let [current-row (matrix y)
         increment-if-square (fn [acc idx]
                               (let [width (- idx x)
                                     other-row (get matrix (+ y width) nil)]
@@ -45,7 +45,7 @@
 
 (defn remaining-tree-locations [[ay ax] [by bx]]
   (let [dx (- bx ax)
-        dy (- by ay)] 
+        dy (- by ay)]
     [[(+ ay dx) (- ax dy)]
      [(+ by dx) (- bx dy)]]))
 
@@ -55,18 +55,20 @@
       #{tree other-tree c d})))
 
 (defn solve [input & {:keys [lock-rotation?] :or {lock-rotation? false}}]
-  (let [matrix (mx/text->matrix input) 
+  (let [matrix (mx/text->matrix input)
         trees (tree-coordinates matrix)]
     (->> trees
          (reduce (fn [acc tree]
                    (let [tree-y (first tree)]
-                     (transduce (comp (remove #{tree}) 
-                                      (if lock-rotation? (filter (fn [[other-y _]] (= tree-y other-y))) identity)
+                     (transduce (comp (remove #{tree})
+                                      (if lock-rotation?
+                                        (filter (fn [[other-y _]] (= tree-y other-y)))
+                                        identity)
                                       (keep #(find-valid-set-of-trees trees tree %)))
                                 conj!
                                 acc
                                 trees)))
-                 (transient #{})) 
+                 (transient #{}))
          count)))
 
 (delay (solve (input/get-input 2026 3)))
