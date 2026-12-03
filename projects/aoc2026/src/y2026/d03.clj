@@ -1,7 +1,8 @@
 (ns y2026.d03
   (:require
     [advent-of-code-clj.input :as input]
-    [advent-of-code-clj.matrix :as mx]))
+    [advent-of-code-clj.matrix :as mx] 
+    [medley.core :as medley]))
 
 ; # 2026, dag 3
 
@@ -73,3 +74,63 @@
 
 ; ## Del 2
 
+(defn tree-coordinates [matrix]
+  (->> matrix
+       mx/coord-map-fixed
+       (medley/filter-vals #{\#})
+       keys
+       set))
+
+(->> (mx/text->matrix test-5)
+     tree-coordinates)
+
+(defn remaining-tree-locations [[ay ax] [by bx]]
+  (let [dx (- bx ax)
+        dy (- by ay)] 
+    [[(+ ay dx) (- ax dy)]
+     [(+ by dx) (- bx dy)]]))
+
+(= [[2 0] [6 2]] (remaining-tree-locations [0 4] [4 6]))
+
+(= [[4 0] [4 4]] (remaining-tree-locations [0 0] [0 4]))
+
+(= [[4 2] [4 4]] (remaining-tree-locations [2 2] [2 4]))
+
+(defn find-valid-set-of-trees [tree-set tree other-tree]
+  (let [[c d] (remaining-tree-locations tree other-tree)]
+    (when (and (tree-set c) (tree-set d))
+      #{tree other-tree c d})))
+
+(defn part-2 [input]
+  (let [matrix (mx/text->matrix input) 
+        trees (tree-coordinates matrix)]
+    (->> trees
+         (reduce (fn [acc tree]
+                   (transduce (comp (remove #{tree})
+                                    (keep #(find-valid-set-of-trees trees tree %)))
+                              conj!
+                              acc
+                              trees))
+                 (transient #{}))
+         persistent!
+         count)))
+
+(def test-2-5 "#.###
+.##.#
+##.##
+.#.#.
+.##.#")
+
+(def test-2-196 "#######
+#######
+#######
+#######
+#######
+#######
+#######
+")
+
+(part-2 test-2-5)
+(part-2 test-2-196)
+
+(delay (part-2 (input/get-input 2026 3)))
