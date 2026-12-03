@@ -54,21 +54,25 @@
     (when (and (tree-set c) (tree-set d))
       #{tree other-tree c d})))
 
-(defn solve [input & {:keys [lock-rotation?] :or {lock-rotation? false}}]
+(defn solve
+  "Given an input string representing a matrix and containing hashes ('#'),
+   find all square formations regardless of rotation.
+   
+   Use the :lock-rotation?-option to solve part 1. Causes the algorithm to
+   not look for tilted squares."
+  [input & {:keys [lock-rotation?] :or {lock-rotation? false}}]
   (let [matrix (mx/text->matrix input)
         trees (tree-coordinates matrix)]
-    (->> trees
-         (reduce (fn [acc tree]
-                   (let [tree-y (first tree)]
-                     (transduce (comp (remove #{tree})
-                                      (if lock-rotation?
-                                        (filter (fn [[other-y _]] (= tree-y other-y)))
-                                        identity)
-                                      (keep #(find-valid-set-of-trees trees tree %)))
-                                conj!
-                                acc
-                                trees)))
-                 (transient #{}))
+    (->> (for [[ay :as tree-a] trees
+               [by :as tree-b] trees
+               :when (not= tree-a tree-b)
+               :when (if lock-rotation?
+                       (= ay by)
+                       true)
+               :let [tree-set (find-valid-set-of-trees trees tree-a tree-b)]
+               :when tree-set]
+           tree-set)
+         set
          count)))
 
 (delay (solve (input/get-input 2026 3)))
