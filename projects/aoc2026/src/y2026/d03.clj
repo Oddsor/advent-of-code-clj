@@ -8,36 +8,6 @@
 
 ; ## Del 1
 
-(def test-1 "#.###
-.##.#
-##.##
-.#.#.
-.##.#
-")
-
-(def test-5 "#.#.#
-.....
-#.#.#
-.....
-#.#.#")
-
-(def test-2 "#...#..
-.......
-..#...#
-.......
-#...#..
-.......
-..#...#")
-
-(def test-30 "#####
-#####
-#####
-#####
-#####
-")
-
-(mx/text->matrix test-5)
-
 (defn num-squares [matrix y x]
   (let [max-y (count matrix)
         current-row (matrix y)
@@ -65,11 +35,6 @@
                                   0 (range max-x)))))
                0 (subvec matrix 0 (- (count matrix) 1)))))
 
-(= 1 (part-1 test-1))
-(= 5 (part-1 test-5))
-(= 2 (part-1 test-2))
-(= 30 (part-1 test-30))
-
 (delay (part-1 (input/get-input 2026 3)))
 
 ; ## Del 2
@@ -81,23 +46,11 @@
        keys
        set))
 
-(->> (mx/text->matrix test-5)
-     tree-coordinates)
-
 (defn remaining-tree-locations [[ay ax] [by bx]]
   (let [dx (- bx ax)
         dy (- by ay)] 
     [[(+ ay dx) (- ax dy)]
      [(+ by dx) (- bx dy)]]))
-
-(= (remaining-tree-locations [0 4] [4 6]) 
-   [[2 0] [6 2]])
-
-(= (remaining-tree-locations [0 0] [0 4]) 
-   [[4 0] [4 4]])
-
-(= (remaining-tree-locations [2 2] [2 4]) 
-   [[4 2] [4 4]])
 
 (defn find-valid-set-of-trees [tree-set tree other-tree]
   (let [[c d] (remaining-tree-locations tree other-tree)]
@@ -117,22 +70,4 @@
                  (transient #{})) 
          count)))
 
-(def test-2-5 "#.###
-.##.#
-##.##
-.#.#.
-.##.#")
-
-(def test-2-196 "#######
-#######
-#######
-#######
-#######
-#######
-#######
-")
-
-(part-2 test-2-5)
-(part-2 test-2-196)
-
-(part-2 (input/get-input 2026 3))
+(delay (part-2 (input/get-input 2026 3)))
