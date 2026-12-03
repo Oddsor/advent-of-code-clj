@@ -9,14 +9,11 @@
 ; ## Del 1
 
 (defn num-squares [matrix y x]
-  (let [max-y (count matrix)
-        current-row (matrix y)
-        max-x (count current-row)
+  (let [current-row (matrix y) 
         increment-if-square (fn [acc idx]
                               (let [width (- idx x)
-                                    by (+ y width)]
-                                (if (and (not (>= by max-y))
-                                         (= \# ((matrix by) idx) ((matrix by) x)))
+                                    other-row (get matrix (+ y width) nil)]
+                                (if (= \# (get other-row idx nil) (get other-row x nil))
                                   (inc acc)
                                   acc)))]
     (if (not= \# ((matrix y) x))
@@ -24,7 +21,7 @@
       (transduce (filter #(= \# (current-row %)))
                  (completing increment-if-square)
                  0
-                 (range (inc x) max-x)))))
+                 (range (inc x) (count current-row))))))
 
 (defn part-1 [input]
   (let [matrix (mx/text->matrix input)]
@@ -57,17 +54,22 @@
     (when (and (tree-set c) (tree-set d))
       #{tree other-tree c d})))
 
-(defn part-2 [input]
+(defn solve [input & {:keys [lock-rotation?] :or {lock-rotation? false}}]
   (let [matrix (mx/text->matrix input) 
         trees (tree-coordinates matrix)]
     (->> trees
          (reduce (fn [acc tree]
-                   (transduce (comp (remove #{tree})
-                                    (keep #(find-valid-set-of-trees trees tree %)))
-                              conj!
-                              acc
-                              trees))
+                   (let [tree-y (first tree)]
+                     (transduce (comp (remove #{tree}) 
+                                      (if lock-rotation? (filter (fn [[other-y _]] (= tree-y other-y))) identity)
+                                      (keep #(find-valid-set-of-trees trees tree %)))
+                                conj!
+                                acc
+                                trees)))
                  (transient #{})) 
          count)))
 
-(delay (part-2 (input/get-input 2026 3)))
+(delay (solve (input/get-input 2026 3)))
+
+; Kan låse rotasjon for å løse del 1 med del 2-algoritmen:
+(delay (solve (input/get-input 2026 3) :lock-rotation? true))

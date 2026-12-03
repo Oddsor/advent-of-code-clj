@@ -62,5 +62,11 @@
 ")
 
 (deftest part-2-test
-  (is (= 5 (sut/part-2 test-2-5)))
-  (is (= 196 (sut/part-2 test-2-196))))
+  (is (= 5 (sut/solve test-2-5)))
+  (is (= 196 (sut/solve test-2-196))))
+
+(deftest solve-part-1-test
+  (testing "By providing the lock-rotation? option, can we use the algorithm developed for part 2 to solve part 1?"
+    (is (= 1 (sut/solve test-2-5 :lock-rotation? true))) 
+    (is (= 91 (sut/solve test-2-196 :lock-rotation? true)))
+    (is (= 30 (sut/solve test-30 :lock-rotation? true)))))
