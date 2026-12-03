@@ -90,11 +90,14 @@
     [[(+ ay dx) (- ax dy)]
      [(+ by dx) (- bx dy)]]))
 
-(= [[2 0] [6 2]] (remaining-tree-locations [0 4] [4 6]))
+(= (remaining-tree-locations [0 4] [4 6]) 
+   [[2 0] [6 2]])
 
-(= [[4 0] [4 4]] (remaining-tree-locations [0 0] [0 4]))
+(= (remaining-tree-locations [0 0] [0 4]) 
+   [[4 0] [4 4]])
 
-(= [[4 2] [4 4]] (remaining-tree-locations [2 2] [2 4]))
+(= (remaining-tree-locations [2 2] [2 4]) 
+   [[4 2] [4 4]])
 
 (defn find-valid-set-of-trees [tree-set tree other-tree]
   (let [[c d] (remaining-tree-locations tree other-tree)]
@@ -111,8 +114,7 @@
                               conj!
                               acc
                               trees))
-                 (transient #{}))
-         persistent!
+                 (transient #{})) 
          count)))
 
 (def test-2-5 "#.###
@@ -133,4 +135,4 @@
 (part-2 test-2-5)
 (part-2 test-2-196)
 
-(delay (part-2 (input/get-input 2026 3)))
+(part-2 (input/get-input 2026 3))
