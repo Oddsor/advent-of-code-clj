@@ -1,0 +1,15 @@
+(ns y2026.d04 
+  (:require
+    [advent-of-code-clj.input :as input]))
+
+
+(comment (input/get-input 2026 4)
+         )
+
+(def test-input "rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???")
+
