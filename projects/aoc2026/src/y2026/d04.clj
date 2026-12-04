@@ -1,7 +1,9 @@
 (ns y2026.d04
   (:require
     [advent-of-code-clj.input :as input]
-    [clojure.string :as str]))
+    [clojure.string :as str]
+    [medley.core :as medley]
+    [net.cgrand.xforms :as xf]))
 
 ; # 2026, dag 4
 
@@ -16,15 +18,17 @@ o??v???y
 
 (defn test-length [line n]
   (let [partitions (partitionv-all n line)]
-    (reduce (fn [_ idx]
-              (let [characters-at-index (set (remove #{\?} (keep #(get % idx) partitions)))]
-                (if (> (count characters-at-index) 1)
-                  (reduced false)
-                  true)))
-            true (range n))))
+    (->> (range n)
+         (not-any? (fn [idx]
+                     (> (xf/count (comp (keep #(get % idx nil))
+                                        (remove #{\?})
+                                        (distinct))
+                                  partitions) 
+                        1))))))
 
 (defn shortest-pattern [line]
-  (first (filter #(test-length line %) (range 1 (inc (count line))))))
+  (->> (range 1 (inc (count line)))
+       (medley/find-first #(test-length line %))))
 
 (defn solve [input]
   (let [lines (str/split-lines input)]
