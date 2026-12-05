@@ -1,6 +1,6 @@
 (ns y2026.d05
   (:require
-    [advent-of-code-clj.input :as input] 
+    [advent-of-code-clj.input :as input]
     [advent-of-code-clj.utils :as utils]))
 
 ; # 2026, dag 5
@@ -10,8 +10,8 @@
 (def test-input "[9] [*9] [/2] [1->9] [oct] [bksp]")
 
 (defn parse-input [input]
-  (-> input 
-      (String/.replaceAll "[\n\\[\\]]" "") 
+  (-> input
+      (String/.replaceAll "[\n\\[\\]]" "")
       (String/.split " ")))
 
 (parse-input test-input)
@@ -43,8 +43,9 @@
     (distinct)))
 
 (defn press-all-buttons [buttons number]
-  (into [] (comp (map #(% number))
-                      (remove #(>= % 10000))) buttons))
+  (->> buttons
+       (into [] (comp (map #(% number))
+                      (remove #(>= % 10000))))))
 
 (defn solve [all? input]
   (let [input (parse-input input)
