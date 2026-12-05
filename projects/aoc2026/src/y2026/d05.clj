@@ -10,10 +10,9 @@
 (def test-input "[9] [*9] [/2] [1->9] [oct] [bksp]")
 
 (defn parse-input [input]
-  (let [input (-> input 
-                  (String/.replaceAll "[\n\\[\\]]" "") 
-                  (String/.split " "))]
-    (vec input)))
+  (-> input 
+      (String/.replaceAll "[\n\\[\\]]" "") 
+      (String/.split " ")))
 
 (parse-input test-input)
 
