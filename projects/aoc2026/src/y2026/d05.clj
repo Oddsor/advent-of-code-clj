@@ -39,7 +39,7 @@
   (let [input (parse-input input)
         button-functions (map button->function input)
         take-fn (if all?
-                  (take-while seq)
+                  identity
                   (take 4))
         press-all-buttons (fn [number]
                             (->> button-functions
