@@ -35,21 +35,23 @@
                                          #(replace-nums % (Integer/parseInt from) (Integer/parseInt to)))
         :else #(append-number % (Integer/parseInt button))))
 
+(defn all-unique-numbers-xf [all?]
+  (comp
+    (if all?
+      identity
+      (take 4))
+    (mapcat identity)
+    (distinct)))
+
+(defn press-all-buttons [buttons number]
+  (into [] (comp (map #(% number))
+                      (remove #(>= % 10000))) buttons))
+
 (defn solve [all? input]
   (let [input (parse-input input)
-        button-functions (map button->function input)
-        take-fn (if all?
-                  identity
-                  (take 4))
-        press-all-buttons (fn [number]
-                            (->> button-functions
-                                 (map #(% number))
-                                 (remove #(>= % 10000))))]
-    (->> (utils/breadth-search press-all-buttons 0)
-         (transduce (comp
-                      take-fn
-                      (mapcat identity)
-                      (distinct)) +))))
+        button-functions (map button->function input)]
+    (transduce (all-unique-numbers-xf all?) +
+               (utils/breadth-search #(press-all-buttons button-functions %) 0))))
 
 (= 4268 (solve false test-input))
 
