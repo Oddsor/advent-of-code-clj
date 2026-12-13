@@ -40,12 +40,17 @@ acc = acc + -359")
              'acc)
        operation)]))
 
+(defn input->function-form [input]
+  (let [lines (String/.split (String/.trim input) "\n")]
+    (list 'fn ['acc]
+          (list 'let (vec (mapcat line->op lines))
+                'acc))))
+
+(input->function-form test-input)
+
 (defn part-1 [input]
-  (let [lines (String/.split (String/.trim input) "\n") 
-        big-fn (eval (list 'fn ['acc]
-                           (list 'let (vec (mapcat line->op lines))
-                                 'acc)))]
-    (big-fn 2026)))
+  (let [fun (eval (input->function-form input))]
+    (fun 2026)))
 
 (part-1 test-input)
 
