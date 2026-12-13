@@ -24,27 +24,28 @@ acc = acc + -359")
     'acc
     (parse-long arg)))
 
-(defn line->fn [line]
+(defn line->op [line]
   (let [xs (String/.split (String/.replace line "acc = " "") " ")
         [arg1 operator arg2] (take-while (complement #{"if"}) xs)
         operation (list (read-string operator)
                         (parse-arg arg1)
                         (parse-arg arg2))
         [iff ifarg1 pred ifarg2] (drop-while (complement #{"if"}) xs)]
-    (eval (list 'fn '[acc] 
-                (if iff
-                  (list 'if (list (read-string pred)
-                                  (parse-arg ifarg1)
-                                  (parse-arg ifarg2))
-                        operation
-                        'acc)
-                  operation)))))
+    ['acc
+     (if iff
+       (list 'if (list (read-string pred)
+                       (parse-arg ifarg1)
+                       (parse-arg ifarg2))
+             operation
+             'acc)
+       operation)]))
 
 (defn part-1 [input]
-  (let [lines (String/.split (String/.trim input) "\n")
-        functions (map line->fn lines)]
-    (reduce (fn [acc fun]
-              (fun acc)) 2026 functions)))
+  (let [lines (String/.split (String/.trim input) "\n") 
+        big-fn (eval (list 'fn ['acc]
+                           (list 'let (vec (mapcat line->op lines))
+                                 'acc)))]
+    (big-fn 2026)))
 
 (part-1 test-input)
 
